@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home & Furniture Vocabulary – There Is / There Are</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:         #faf9f6;
+            --card:       #ffffff;
+            --ink:        #1a1a2e;
+            --muted:      #6b7280;
+            --accent:     #2d6a4f;
+            --accent2:    #e76f51;
+            --accent3:    #4361ee;
+            --line:       #e2e0db;
+            --highlight:  #d8f3dc;
+            --highlight2: #fde8e0;
+            --highlight3: #dce4ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d6a4f 60%, #e76f51 100%);
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d3561 60%, #2d6a4f 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "🏠";
+            position: absolute;
+            font-size: 8em;
+            opacity: 0.05;
+            top: -10px;
+            left: -20px;
+            transform: rotate(-15deg);
+        }
+
+        header::after {
+            content: "🛋️";
+            position: absolute;
+            font-size: 8em;
+            opacity: 0.05;
+            bottom: -10px;
+            right: -20px;
+        }
+
+        .lesson-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #d8f3dc;
+            background: rgba(45,106,79,0.5);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #95d5b2;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.15em;
+            opacity: 0.85;
+            letter-spacing: 1px;
+            font-weight: 300;
+        }
+
+        /* GRAMMAR CHIPS */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+
+        .chip {
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .chip.thereis  { background: var(--highlight);  color: var(--accent);  border: 1.5px solid #95d5b2; }
+        .chip.thereare { background: var(--highlight2); color: var(--accent2); border: 1.5px solid #f4a261; }
+        .chip.negative { background: var(--highlight3); color: var(--accent3); border: 1.5px solid #90a8f8; }
+
+        /* CONTENT */
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--accent);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* VOCAB GRID */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .vocab-card {
+            background: linear-gradient(135deg, var(--highlight) 0%, #b7e4c7 100%);
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1.5px solid #95d5b2;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+        }
+
+        .vocab-card::before {
+            content: "⭐";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.3em;
+            opacity: 0.25;
+        }
+
+        .vocab-term {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .vocab-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #2d6a4f;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+        }
+
+        .vocab-input:focus {
+            outline: none;
+            border-color: var(--accent3);
+            box-shadow: 0 0 10px rgba(67,97,238,0.25);
+        }
+
+        /* VERBS SECTION */
+        .verbs-section {
+            background: linear-gradient(135deg, var(--highlight2) 0%, #fcd9cc 100%);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1.5px solid #f4a261;
+            margin-bottom: 25px;
+        }
+
+        .verb-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .verb-item:last-child { margin-bottom: 0; }
+
+        .verb-item h4 {
+            color: var(--accent2);
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .verb-conjugation {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .question {
+            background: var(--highlight3);
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent3);
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px solid var(--accent3);
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            resize: vertical;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--accent2);
+            box-shadow: 0 0 8px rgba(231,111,81,0.2);
+        }
+
+        /* GRAMMAR BOXES */
+        .grammar-section {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        @media (max-width: 700px) { .grammar-grid { grid-template-columns: 1fr; } }
+
+        .grammar-block {
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .grammar-block.thereis-block  { background: var(--highlight);  border: 1.5px solid #95d5b2; }
+        .grammar-block.thereare-block  { background: var(--highlight2); border: 1.5px solid #f4a261; }
+        .grammar-block.negative-block  { background: var(--highlight3); border: 1.5px solid #90a8f8; }
+
+        .grammar-block h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+
+        .grammar-block.thereis-block  h4 { color: var(--accent); }
+        .grammar-block.thereare-block  h4 { color: var(--accent2); }
+        .grammar-block.negative-block  h4 { color: var(--accent3); }
+
+        .grammar-block ul { padding-left: 16px; font-size: 14px; }
+        .grammar-block li { margin-bottom: 5px; }
+
+        mark.ti  { background: #c3f5d5; color: var(--accent);  border-radius: 3px; padding: 1px 4px; font-weight: 600; }
+        mark.ta  { background: #fcd9cc; color: var(--accent2); border-radius: 3px; padding: 1px 4px; font-weight: 600; }
+        mark.neg { background: #c7d3ff; color: var(--accent3); border-radius: 3px; padding: 1px 4px; font-weight: 600; }
+
+        /* READING CARD */
+        .reading-card {
+            background: var(--card);
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: 28px 32px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .reading-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px; left: 16px;
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: #f0ede8;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .reading-card p {
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .reading-card p:last-child { margin-bottom: 0; }
+
+        .legend {
+            display: flex; flex-wrap: wrap; gap: 12px;
+            margin-top: 14px; font-size: 13px;
+        }
+        .legend span { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .dot.ti  { background: #2d6a4f; }
+        .dot.ta  { background: #e76f51; }
+        .dot.neg { background: #4361ee; }
+
+        /* TIPS / DIALOGUE */
+        .tips-section {
+            background: linear-gradient(135deg, #dce4ff 0%, #c7d3ff 100%);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1.5px solid #90a8f8;
+            margin-bottom: 25px;
+        }
+
+        .tips-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: var(--accent3);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tips-title::before {
+            content: "💡";
+            font-size: 1.1em;
+        }
+
+        .dialogue-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .dialogue-question {
+            color: var(--accent3);
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+        }
+
+        .dialogue-answer {
+            color: #444;
+            padding-left: 18px;
+            line-height: 1.85;
+            font-size: 15px;
+        }
+
+        .practice-area {
+            background: var(--highlight);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .practice-label {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .examples-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 14px;
+        }
+
+        .example-item {
+            padding: 11px 11px 11px 15px;
+            margin-bottom: 9px;
+            border-left: 3px solid var(--accent);
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .example-item:hover {
+            background: var(--highlight);
+            transform: translateX(5px);
+        }
+
+        /* MATCHING GAME */
+        .match-section {
+            background: linear-gradient(135deg, var(--highlight) 0%, #b7e4c7 100%);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1.5px solid #95d5b2;
+        }
+
+        /* FILL IN THE BLANK */
+        .fill-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 14px;
+        }
+
+        .fill-card p { font-size: 15px; margin-bottom: 10px; }
+
+        .fill-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            margin-top: 6px;
+        }
+        .fill-input:focus { outline: none; border-color: var(--accent3); }
+
+        /* PRINT BUTTON */
+        .print-button {
+            background: linear-gradient(135deg, #2d6a4f 0%, #4361ee 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2d6a4f 100%);
+            color: white;
+            text-align: center;
+            padding: 28px;
+            font-size: 1.05em;
+        }
+
+        .section-num {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 15px; font-weight: 700; flex-shrink: 0;
+        }
+        .num-green  { background: var(--highlight); color: var(--accent); }
+        .num-orange { background: var(--highlight2); color: var(--accent2); }
+        .num-blue   { background: var(--highlight3); color: var(--accent3); }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .print-button { display: none; }
+            .container { box-shadow: none; }
+        }
+
+        @media (max-width: 768px) {
+            .vocab-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="lesson-tag">English Conversation Class</div>
+        <h1>🏠 Home & Furniture</h1>
+        <p class="subtitle">Rooms, Objects & Describing Where You Live</p>
+        <div class="chips">
+            <span class="chip thereis">there is</span>
+            <span class="chip thereare">there are</span>
+            <span class="chip negative">there isn't / there aren't</span>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- ░░ SECTION 1 – CORE VOCABULARY ░░ -->
+        <section class="section">
+            <h2 class="section-title">📋 Core Vocabulary</h2>
+
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <div class="vocab-term">🛋️ Sofa / Couch</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🪑 Chair / Armchair</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🛏️ Bed / Mattress</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🗄️ Wardrobe / Closet</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🪞 Mirror / Shelf</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🍳 Stove / Oven</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🧊 Fridge / Freezer</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🚿 Shower / Bathtub</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">💡 Lamp / Light switch</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🪟 Window / Curtains</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🚪 Door / Doorbell</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+                <div class="vocab-card">
+                    <div class="vocab-term">🧹 Broom / Vacuum cleaner</div>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                </div>
+            </div>
+        </section>
+
+        <!-- ░░ SECTION 2 – GRAMMAR FOCUS ░░ -->
+        <section class="section">
+            <h2 class="section-title">📚 Grammar Focus – <mark class="ti">There is</mark> & <mark class="ta">There are</mark></h2>
+
+            <div class="grammar-section">
+                <p style="font-size: 15px; margin-bottom: 6px;">We use <strong>there is</strong> and <strong>there are</strong> to talk about the existence or presence of something. They are perfect for describing rooms and homes. Study the rules below, then find them highlighted in the reading passage that follows.</p>
+
+                <div class="grammar-grid">
+                    <div class="grammar-block thereis-block">
+                        <h4>🟢 THERE IS (singular)</h4>
+                        <ul>
+                            <li>Singular nouns<br><em>"<mark class="ti">There is</mark> a lamp on the bedside table."</em></li>
+                            <li>Uncountable nouns<br><em>"<mark class="ti">There is</mark> some water on the floor."</em></li>
+                            <li>Contraction: <strong>There's</strong><br><em>"<mark class="ti">There's</mark> a big garden behind the house."</em></li>
+                        </ul>
+                    </div>
+                    <div class="grammar-block thereare-block">
+                        <h4>🟠 THERE ARE (plural)</h4>
+                        <ul>
+                            <li>Plural nouns<br><em>"<mark class="ta">There are</mark> three bedrooms upstairs."</em></li>
+                            <li>Lists of items<br><em>"<mark class="ta">There are</mark> plates, cups and bowls in the cupboard."</em></li>
+                            <li>Countable quantities<br><em>"<mark class="ta">There are</mark> two bathrooms in the flat."</em></li>
+                        </ul>
+                    </div>
+                    <div class="grammar-block negative-block">
+                        <h4>🔵 NEGATIVE & QUESTIONS</h4>
+                        <ul>
+                            <li>Negative singular<br><em>"<mark class="neg">There isn't</mark> a garage."</em></li>
+                            <li>Negative plural<br><em>"<mark class="neg">There aren't</mark> any curtains in the living room."</em></li>
+                            <li>Questions<br><em>"<mark class="neg">Is there</mark> a balcony?"</em></li>
+                            <li>Plural questions<br><em>"<mark class="neg">Are there</mark> any shelves in the bedroom?"</em></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Passage -->
+            <h3 style="font-family:'Playfair Display',serif; color:var(--accent); font-size:1.25em; margin-bottom:14px;">📖 Reading Passage – Spot the Grammar!</h3>
+            <div class="reading-card">
+                <p>Laura just moved into a new apartment in the city centre. <mark class="ti">There is</mark> a bright living room with large windows, and <mark class="ta">there are</mark> beautiful wooden floors throughout the flat.</p>
+                <p>In the kitchen, <mark class="ti">there is</mark> a modern stove and a big fridge. <mark class="ta">There are</mark> plenty of cupboards for storage, but <mark class="neg">there isn't</mark> a dishwasher — she'll have to wash everything by hand.</p>
+                <p>Her friend came to visit and asked, "<mark class="neg">Is there</mark> a spare bedroom?" Laura replied, "Not exactly — <mark class="ti">there is</mark> a small study that I use as a guest room. <mark class="ti">There's</mark> a sofa bed in there." Her friend also asked, "<mark class="neg">Are there</mark> any shops nearby?" Laura smiled and said, "<mark class="ta">There are</mark> a supermarket and a bakery just around the corner!"</p>
+                <p>Laura loves her new home. <mark class="ti">There is</mark> a cosy balcony where she drinks her morning coffee, and <mark class="neg">there aren't</mark> any noisy neighbours. It's perfect!</p>
+            </div>
+            <div class="legend">
+                <span><span class="dot ti"></span> <strong>there is / there's</strong> – singular</span>
+                <span><span class="dot ta"></span> <strong>there are</strong> – plural</span>
+                <span><span class="dot neg"></span> <strong>negative &amp; questions</strong></span>
+            </div>
+        </section>
+
+        <!-- ░░ SECTION 3 – IMPORTANT VERBS ░░ -->
+        <section class="section">
+            <h2 class="section-title">🔧 Important Verbs</h2>
+
+            <div class="verbs-section">
+
+                <div class="verb-item">
+                    <h4>🏡 To move in / To move out</h4>
+                    <p class="verb-conjugation">Past: <strong>moved in / moved out</strong></p>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                    <div class="question">
+                        <strong>❓ Practice Question:</strong>
+                        <p>When you moved into your current home, what was already there? <mark class="ti">There was</mark> furniture? <mark class="neg">There wasn't</mark> anything? Describe it.</p>
+                        <input type="text" class="answer-input" placeholder="Your answer here...">
+                    </div>
+                </div>
+
+                <div class="verb-item">
+                    <h4>🧹 To clean / To tidy up</h4>
+                    <p class="verb-conjugation">Past: <strong>cleaned / tidied up</strong></p>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                    <div class="question">
+                        <strong>❓ Practice Question:</strong>
+                        <p><mark class="neg">Is there</mark> a room in your home that is always messy? <mark class="neg">Are there</mark> any cleaning tasks you really don't enjoy?</p>
+                        <input type="text" class="answer-input" placeholder="Your answer here...">
+                    </div>
+                </div>
+
+                <div class="verb-item">
+                    <h4>🔨 To fix / To repair</h4>
+                    <p class="verb-conjugation">Past: <strong>fixed / repaired</strong></p>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                    <div class="question">
+                        <strong>❓ Practice Question:</strong>
+                        <p><mark class="neg">Is there</mark> anything broken in your home right now? <mark class="ta">There are</mark> many things that can go wrong in a house — what do you usually fix yourself?</p>
+                        <input type="text" class="answer-input" placeholder="Your answer here...">
+                    </div>
+                </div>
+
+                <div class="verb-item">
+                    <h4>🎨 To decorate / To paint</h4>
+                    <p class="verb-conjugation">Past: <strong>decorated / painted</strong></p>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                    <div class="question">
+                        <strong>❓ Practice Question:</strong>
+                        <p><mark class="neg">Are there</mark> any rooms you would like to redecorate? <mark class="ti">There is</mark> always something to improve — what would you change first?</p>
+                        <input type="text" class="answer-input" placeholder="Your answer here...">
+                    </div>
+                </div>
+
+                <div class="verb-item">
+                    <h4>🔑 To rent / To own</h4>
+                    <p class="verb-conjugation">Past: <strong>rented / owned</strong></p>
+                    <input type="text" class="vocab-input" placeholder="Write your translation here...">
+                    <div class="question">
+                        <strong>❓ Practice Question:</strong>
+                        <p>Do you rent or own your home? <mark class="neg">Are there</mark> any advantages to renting? <mark class="neg">Is there</mark> a big difference in cost where you live?</p>
+                        <input type="text" class="answer-input" placeholder="Your answer here...">
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ░░ SECTION 4 – TIPS AND MODEL ANSWERS ░░ -->
+        <section class="section">
+            <div class="tips-section">
+                <h2 class="tips-title">Tips and Model Answers</h2>
+
+                <div class="dialogue-box">
+                    <p class="dialogue-question">❓ Can you describe your home? What rooms are there?</p>
+                    <p class="dialogue-answer">→ Sure! I live in a two-bedroom apartment. <mark class="ti">There is</mark> a spacious living room with a big sofa and a TV on the wall. <mark class="ta">There are</mark> two bedrooms — mine has a double bed and a wardrobe, and the other one is smaller. <mark class="ti">There is</mark> also a nice kitchen with a dining table. <mark class="neg">There isn't</mark> a balcony, which is a shame, but <mark class="ta">there are</mark> large windows that let in a lot of natural light.</p>
+                </div>
+
+                <div class="practice-area">
+                    <p class="practice-label">✏️ Now you try:</p>
+                    <p><strong>Describe your home or a place you've lived. Use <mark class="ti">there is</mark>, <mark class="ta">there are</mark>, and <mark class="neg">there isn't / there aren't</mark> at least once each.</strong></p>
+                    <textarea class="answer-input" rows="4" placeholder="Write your answer here..."></textarea>
+                </div>
+
+                <div class="dialogue-box" style="margin-top: 20px;">
+                    <p class="dialogue-question">❓ What would you change about your home?</p>
+                    <p class="dialogue-answer">→ Well, <mark class="neg">there isn't</mark> enough storage space in my apartment — I wish <mark class="ti">there was</mark> a bigger wardrobe. <mark class="neg">There aren't</mark> any bookshelves in the living room either, and I really need some. On the bright side, <mark class="ti">there is</mark> a lovely park right across the street, and <mark class="ta">there are</mark> friendly neighbours who always say hello.</p>
+                </div>
+
+                <h3 style="color: var(--accent3); margin: 28px 0 14px; font-size: 1.3em; font-family:'Playfair Display',serif;">📝 Useful Example Sentences</h3>
+
+                <div class="examples-box">
+                    <div class="example-item">
+                        <strong><mark class="ta">There are</mark> some boxes in the garage that we still need to unpack.</strong>
+                    </div>
+                    <div class="example-item">
+                        <strong><mark class="neg">Is there</mark> a washing machine in the apartment, or do I need to go to a launderette?</strong>
+                    </div>
+                    <div class="example-item">
+                        <strong><mark class="ti">There is</mark> a beautiful fireplace in the living room that we use in winter.</strong>
+                    </div>
+                    <div class="example-item">
+                        <strong><mark class="neg">There aren't</mark> any pictures on the walls yet — we just moved in last week.</strong>
+                    </div>
+                    <div class="example-item">
+                        <strong><mark class="ti">There is</mark> a leak in the bathroom ceiling — we need to call a plumber.</strong>
+                    </div>
+                </div>
+
+                <div class="practice-area" style="margin-top: 24px;">
+                    <p class="practice-label">✍️ Write your own sentences using the structures above:</p>
+                    <textarea class="answer-input" rows="5" placeholder="Write at least 3 sentences. Try to use there is, there are, there isn't, and there aren't!"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ░░ SECTION 5 – FILL IN THE BLANKS ░░ -->
+        <section class="section">
+            <h2 class="section-title">✏️ Fill in the Blanks – there is / there are / there isn't / there aren't</h2>
+
+            <p style="margin-bottom: 20px; font-size: 15px; color: var(--muted);">Choose the correct form to complete each sentence: <mark class="ti">there is</mark>, <mark class="ta">there are</mark>, <mark class="neg">there isn't</mark>, or <mark class="neg">there aren't</mark>.</p>
+
+            <div class="fill-card">
+                <p>1. ________ a big mirror in the hallway next to the front door.</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>2. ________ any towels in the bathroom — could you bring some?</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>3. ________ three bedrooms and two bathrooms in the new house.</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>4. ________ a strange noise coming from the kitchen at night.</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>5. ________ any chairs around the dining table — we need to buy some.</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>6. ________ beautiful flowers in the garden all year round.</p>
+                <input type="text" class="fill-input" placeholder="there is / there are / there isn't / there aren't">
+            </div>
+            <div class="fill-card">
+                <p>7. ________ a spare key somewhere I can use?</p>
+                <input type="text" class="fill-input" placeholder="Is there / Are there">
+            </div>
+            <div class="fill-card">
+                <p>8. ________ any good restaurants near your neighbourhood?</p>
+                <input type="text" class="fill-input" placeholder="Is there / Are there">
+            </div>
+        </section>
+
+        <!-- ░░ SECTION 6 – MATCHING GAME ░░ -->
+        <section class="section">
+            <h2 class="section-title">🎲 Interactive Matching Game</h2>
+
+            <div class="match-section">
+                <p style="font-size: 1.05em; margin-bottom: 22px; font-weight: bold; color: var(--accent);">Match the home situation with the most natural response:</p>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 22px;">
+                    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+                        <h4 style="color: var(--accent); margin-bottom: 14px;">🏠 Situations:</h4>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>A)</strong> A guest asks where to sleep.</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>B)</strong> You want to cook but the kitchen is empty.</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>C)</strong> Someone asks about your new neighbourhood.</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>D)</strong> A friend visits and wants to take a shower.</div>
+                    </div>
+
+                    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.08);">
+                        <h4 style="color: var(--accent3); margin-bottom: 14px;">✅ Best Responses:</h4>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>1)</strong> "<mark class="neg">There isn't</mark> any food in the fridge! <mark class="neg">Are there</mark> any shops open nearby?"</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>2)</strong> "<mark class="ti">There is</mark> a spare room at the end of the hall. <mark class="ta">There are</mark> clean sheets in the wardrobe."</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>3)</strong> "Of course! <mark class="ta">There are</mark> fresh towels in the cupboard, and <mark class="ti">there is</mark> shampoo on the shelf."</div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: var(--bg); border-radius: 6px;"><strong>4)</strong> "<mark class="ta">There are</mark> a few parks nearby, and <mark class="ti">there is</mark> a great café just down the street."</div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 18px; border-radius: 10px;">
+                    <p style="font-weight: bold; color: var(--accent); margin-bottom: 10px;">Write your answers (Example: A-2, B-1...):</p>
+                    <input type="text" class="answer-input" placeholder="Your matching answers here...">
+                    <p style="margin-top: 14px; font-size: 13px; color: var(--muted);"><em>Answer key: A-2, B-1, C-4, D-3</em></p>
+                </div>
+            </div>
+        </section>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print This Lesson</button>
+    </div>
+
+    <footer>
+        <p>🏠 Keep practising and improving your English skills!</p>
+        <p style="margin-top: 10px; opacity: 0.75; font-size: 0.9em;">Home & Furniture Vocabulary – There Is / There Are</p>
+    </footer>
+</div>
+
+<script>
+    // Hover lift on vocab cards
+    document.querySelectorAll('.vocab-input, .answer-input, .fill-input').forEach(input => {
+        input.addEventListener('focus', function() {
+            const card = this.closest('.vocab-card, .verb-item, .fill-card');
+            if (card) card.style.transform = 'scale(1.02)';
+        });
+        input.addEventListener('blur', function() {
+            const card = this.closest('.vocab-card, .verb-item, .fill-card');
+            if (card) card.style.transform = 'scale(1)';
+        });
+    });
+</script>
+</body>
+</html>
